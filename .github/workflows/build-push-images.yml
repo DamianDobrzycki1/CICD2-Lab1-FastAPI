@@ -43,7 +43,7 @@ jobs:
               ${{ env.IMAGE }}/user-services:${{ github.sha }}
 
         - name: Build and Push Produce Serive Images
-          uses: docker/build-push-actionv6
+          uses: docker/build-push-action@v6
           with:
             context: .
             file: ./Dockerfile.product
