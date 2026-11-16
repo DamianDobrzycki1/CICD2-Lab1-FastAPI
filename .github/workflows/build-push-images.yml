@@ -32,14 +32,22 @@ jobs:
             username: ${{ github.actor }}
             password: ${{ secrets.GITHUB_TOKEN }}
             
-        - name: Build and Push User Service and Product Service Images
+        - name: Build and Push User Service Images
           uses: docker/build-push-action@v6
           with:
             context: .
-            file: ./Dockerfile.user ./Dockerfile.product
+            file: ./Dockerfile.user
             push: true
             tags: | 
               ${{ env.IMAGE }}/user-service:latest
               ${{ env.IMAGE }}/user-services:${{ github.sha }}
+
+        - name: Build and Push Produce Serive Images
+          uses: docker/build-push-actionv6
+          with:
+            context: .
+            file: ./Dockerfile.product
+            push: true
+            tags : |
               ${{ env.IMAGE }}/product-service:latest
-              ${{ env.IMAGE }}/product-service:${{ github.sha }}
+              ${{ env.IMAGE }}/product-services:${{ github.sha }}
